@@ -1,0 +1,63 @@
+# --- Environnement virtuel ---
+.venv/
+venv/
+env/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# --- Tests / couverture ---
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Notebooks ---
+.ipynb_checkpoints/
+
+# --- Secrets / configuration locale ---
+.env
+.env.*
+!.env.example
+
+# --- Données : images du jeu de référence NON versionnées ---
+data/reference/*
+!data/reference/.gitkeep
+
+# --- Images capturées depuis les webcams ---
+captures/
+*.jpg
+*.jpeg
+*.png
+
+# --- Base SQLite ---
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Modèles / poids (lourds) ---
+*.pt
+*.pth
+*.onnx
+*.safetensors
+models/
+runs/
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Outils d'assistance locaux ---
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
