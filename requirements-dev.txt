@@ -1,0 +1,4 @@
+-r requirements.txt   # reprend d'abord les dépendances de l'application
+pytest                # tests
+jupyter               # notebooks
+mlflow                # suivi des expériences (palier 1 et fine-tuning)
