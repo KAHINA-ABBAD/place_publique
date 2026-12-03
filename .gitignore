@@ -1,0 +1,26 @@
+# ===== Python =====
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ===== Notebooks =====
+.ipynb_checkpoints/
+
+# ===== Secrets =====
+# .env
+
+# ===== Images des webcams (interdit par le sujet) =====
+data/processed/*
+data/raw/*
+!data/raw/.gitkeep
+
+# ===== Base de données =====
+# *.sqlite
+
+# ===== Modèles et entraînement =====
+
+
+# ===== Système et éditeur =====
+Thumbs.db # Fichier caché que Windows crée pour stocker les miniatures des images
+.vscode/

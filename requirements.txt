@@ -1,0 +1,6 @@
+ultralytics      # YOLO : détection, fine-tuning (installe aussi torch, opencv, numpy, pillow)
+flask            # site web + API
+apscheduler<4    # planification toutes les N minutes (la v4 est encore en test)
+requests         # télécharger les images des webcams
+pyyaml           # lire config.yaml
+pandas           # mesure d'erreur, séries temporelles
