@@ -8,19 +8,28 @@ __pycache__/
 .ipynb_checkpoints/
 
 # ===== Secrets =====
-# .env
+.env
 
 # ===== Images des webcams (interdit par le sujet) =====
-data/processed/*
 data/raw/*
 !data/raw/.gitkeep
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.zip
 
 # ===== Base de données =====
-# *.sqlite
+*.db
+*.sqlite
 
 # ===== Modèles et entraînement =====
-
+models/
+*.pt
+runs/
+mlruns/
 
 # ===== Système et éditeur =====
-Thumbs.db # Fichier caché que Windows crée pour stocker les miniatures des images
+# Fichier caché que Windows crée pour stocker les miniatures des images
+Thumbs.db
 .vscode/
