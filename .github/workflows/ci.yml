@@ -1,0 +1,16 @@
+name: CI                            # le nom affiché dans l'onglet Actions
+on:                                 # QUAND lancer la CI :
+  push:
+    branches: [main]                #   à chaque push sur main
+  pull_request:                     #   à chaque Pull Request
+
+jobs:
+  tests:                            # le nom de la tâche
+    runs-on: ubuntu-latest          # sur un ordinateur Linux fourni par GitHub
+    steps:                          # les étapes, dans l'ordre :
+      - uses: actions/checkout@v4   #   1. récupérer ton code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"    #   2. installer Python 3.11
+      - run: pip install pytest     #   3. installer pytest
+      - run: python -m pytest -q    #   4. lancer les tests
