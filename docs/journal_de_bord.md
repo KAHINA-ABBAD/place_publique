@@ -17,7 +17,7 @@
 
 ### Choix du contexte
 - Client : Ville de Montpellier
-- Webcam : Mairie - Pont Jean Zuccarelli
+- Webcams : Mairie - Pont Jean Zuccarelli, Place de la Comédie
 - Classes suivies :
   - piétons, vélos, voitures, camions, bus
   - tramways
@@ -40,18 +40,58 @@
 - Rédaction des règles de comptage
 
 ### Travail réalisé
--
+- Mise en place de la CI GitHub Actions avec un premier test
+- Ajout du modèle de Pull Request
+- Correction du `.gitignore` (images des webcams, modèles, base de données)
+- Choix de la deuxième webcam : Place de la Comédie
+- Étude des webcams de la Ville de Montpellier (Viewsurf) :
+  - pas de flux en direct, la caméra publie des séquences vidéo et une photo
+  - Place de la Comédie : une séquence toutes les 5 minutes
+  - Pont Jean Zuccarelli : une séquence toutes les 30 minutes
+- Création de la branche `feat/collecte-images`
+- Remplissage de `config.yaml` avec les deux webcams
+- Écriture de `scripts/collect.py` :
+  - image prise dans la vidéo avec OpenCV
+  - si la vidéo ne marche pas : la photo publiée
+  - si rien ne marche : « pas de donnée »
+  - l'heure enregistrée est celle de la prise de vue
+- Écriture des tests de la collecte (caméra en panne simulée)
+- Première collecte : 559 images (historique du 3 et du 4 décembre)
+
+### Concepts étudiés
+- CI et GitHub Actions
+- Pull Request et modèle de PR
+- lecture d'une vidéo avec OpenCV (`cv2.VideoCapture`)
+- tests avec `monkeypatch` et `tmp_path`
 
 ---
 
-## J3 — <date>
+## J3 — Lundi 7 décembre
+
+### Travail prévu
+- Avoir plus d'images pour Zuccarelli
+- Automatiser la collecte
 
 ### Travail réalisé
--
+- Ajout du réglage `frames_per_video` :
+  - Zuccarelli : 6 images par vidéo (une toutes les 10 secondes)
+  - Comédie : 1 image par vidéo
+- Les images collectées vont dans `data/raw/collect/`
+- Mise à jour des tests (7 tests passent)
+- Fichier `.bat` pour lancer la collecte et écrire un fichier `collect.log`
+
+### Concepts étudiés
+- planificateur de tâches Windows (`schtasks`)
 
 ---
 
 ## J4 — <date>
+
+### Travail prévu
+- Finir la collecte automatique (tâche planifiée)
+- Rédaction des règles de comptage
+- Ouvrir la PR `feat/collecte-images`
+- Choisir les images du jeu de référence
 
 ### Travail réalisé
 -
