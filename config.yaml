@@ -14,5 +14,5 @@ cameras:
     name: "Place de la Comédie"
     player_url: "https://pv.viewsurf.com/654/Place-de-la-Comedie"
     viewsurf_id: 3804
-    frames_per_video: 6
+    frames_per_video: 1
     location: "Montpellier"
