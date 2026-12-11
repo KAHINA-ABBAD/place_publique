@@ -28,7 +28,7 @@ tramways et véhicules présents sur ses espaces publics, heure par heure.
 
 ## Webcams
 - Mairie - Pont Jean Zuccarelli (Montpellier)
-- `<deuxième caméra>` (Montpellier)
+- Place de la Comédie (Montpellier)
 
 ## Ce qui est compté
 - Piétons, vélos, voitures, camions, bus
