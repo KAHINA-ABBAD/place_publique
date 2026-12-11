@@ -1,0 +1,18 @@
+interval_minutes: 5
+model_weights: "models/place_publique_v1.pt"
+classes: [person, bicycle, car, truck, bus, tram, e_scooter]
+
+cameras:
+  - id: zuccarelli
+    name: "Mairie - Pont Jean Zuccarelli"
+    player_url: "https://pv.viewsurf.com/788/Montpellier-Mairie-Pont-Jean-Zuccarelli"
+    viewsurf_id: 4202
+    frames_per_video: 6
+    location: "Montpellier"
+
+  - id: comedie
+    name: "Place de la Comédie"
+    player_url: "https://pv.viewsurf.com/654/Place-de-la-Comedie"
+    viewsurf_id: 3804
+    frames_per_video: 1
+    location: "Montpellier"
