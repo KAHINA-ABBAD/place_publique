@@ -85,7 +85,7 @@
 
 ---
 
-## J4 — <date>
+## J4 — Vendredi 11 décembre
 
 ### Travail prévu
 - Finir la collecte automatique (tâche planifiée)
@@ -94,7 +94,37 @@
 - Choisir les images du jeu de référence
 
 ### Travail réalisé
--
+- Collecte automatique toutes les 5 minutes avec le planificateur de tâches Windows
+- Mise à jour du README avec la caméra Place de la Comédie
+- PR #1 `feat/collecte-images` : CI verte, fusion dans `main`
+- Nouvelle branche `feat/jeu-reference`
+- Règles de comptage dans `docs/evaluation.md` :
+- Premiers tests de YOLO COCO dans `notebooks/00_tests_rapides.ipynb`
+
+### Concepts étudiés
+- MAE et biais
+- `imgsz` et seuil de confiance (`conf`) dans YOLO
+---
+
+## J5 — Lundi 14 décembre
+
+### Travail réalisé
+- Tests de YOLO COCO (`yolo11s`) sur mes 2 caméras, avec plusieurs tailles d'image et seuils :
+  - Comédie : à `imgsz=640`, très peu de personnes trouvées ; à `imgsz=1920`, les personnes sont bien comptées
+  - Zuccarelli : les personnes proches de la caméra (vues du dessus) ne sont pas trouvées ; un tram coupé est vu comme un bus ; un tram entier est découpé en plusieurs morceaux
+- Ajout de 2 règles après la détection : pas de personne dans un véhicule, morceaux de tram qui se touchent = 1 tram
+- Comparaison des modèles `yolo11s` et `yolo11m` : modèle choisi : ...
+- Conclusion : YOLO COCO suffit pour les personnes sur la Comédie, mais il faut un fine-tuning pour le tram, la trottinette et les personnes vues du dessus sur Zuccarelli
+
+### Concepts étudiés
+- `agnostic_nms` : un seul cadre par objet
+- choix des réglages sur des images de test, jamais sur le jeu de référence
+
+### Bilan semaine 1
+- La collecte tourne toute seule toutes les 5 minutes sur mes 2 caméras (4 819 images au 14 décembre)
+- Les règles de comptage sont écrites
+- Les tests montrent où YOLO COCO marche et où il faut un fine-tuning
+- Reste à faire pour le palier 1 : le jeu de référence (100 images), les comptages à la main et la mesure de l'erreur
 
 ---
 
