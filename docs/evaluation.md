@@ -69,7 +69,7 @@ Dans ce cas, je note « pas de donnée » et jamais 0.
 
 | image | camera | moment | meteo | person | bicycle | car | truck | bus | tram | e_scooter |
 |---|---|---|---|---|---|---|---|---|---|---|
-| comedie_20261208_143000.jpg | comedie | jour | sec | 23 | 2 | 0 | 0 | 0 | 1 | 1 |
+| comedie_20261211_143000.jpg | comedie | jour | sec | 23 | 2 | 0 | 0 | 0 | 1 | 1 |
 
 - Une fois créé, le jeu de référence **n'est plus modifié**.
 
@@ -84,3 +84,28 @@ Pour chaque classe :
 Je calcule aussi la MAE par **caméra**, par **moment** et par **météo**.
 
 Je regarde les **10 images avec la plus grosse erreur**, pour comprendre pourquoi le modèle se trompe.
+
+## Protocole
+
+Je sépare mes images en 3 jeux, **par jour**, pour ne jamais mesurer sur des images déjà vues :
+
+| Jeu | Jours | À quoi il sert |
+|---|---|---|
+| Fine-tuning | du 3 au 8 décembre + 10 décembre | entraîner le modèle (palier 2) |
+| Réglage | 12 décembre (12 images) | choisir le modèle, `imgsz` et `conf` |
+| Référence | 9, 11 et 13 décembre | mesurer le résultat final |
+
+Le 10 décembre va dans le fine-tuning parce que j'ai regardé ces images pendant mes premiers tests.
+
+### Choix des réglages
+- Je compte les 12 images de réglage à la main **avant** de lancer YOLO.
+- Je teste 2 modèles (yolo11s, yolo11m) × 3 tailles (640, 1280, 1920) × 3 seuils (0.15, 0.25, 0.40).
+- Je garde, pour chaque caméra, le réglage avec la plus petite erreur moyenne par image.
+- Ensuite, je ne change plus les réglages.
+
+### Mesure finale
+- Je mesure une seule fois sur le jeu de référence, avec les réglages choisis.
+- Je ne modifie pas les réglages après avoir vu ce résultat.
+
+### Limite
+- YOLO ne connaît pas la trottinette : avant le fine-tuning, il compte toujours 0 e_scooter.
